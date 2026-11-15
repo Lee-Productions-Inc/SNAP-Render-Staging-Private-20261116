@@ -1,0 +1,11 @@
+.env
+.env.*
+**/.env
+**/.env.*
+*.sqlite
+*.sqlite-*
+*.db
+*.db-*
+*.log
+*.bak
+node_modules/
