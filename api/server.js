@@ -162,27 +162,23 @@ const allowedOrigins = (
     .map(item => item.trim())
     .filter(Boolean);
 
+const allowedStagingUids = new Set(
+    String(process.env.STAGING_ALLOWED_UIDS || "")
+        .split(",")
+        .map(item => item.trim())
+        .filter(Boolean)
+);
+
 app.disable("x-powered-by");
 
 app.use(
     cors({
         origin(origin, callback) {
-            const local =
-                /^https?:\/\/(localhost|127\.0\.0\.1)(:\d+)?$/
-                    .test(origin || "");
-
-            if (
-                !origin ||
-                origin === "null" ||
-                local ||
-                allowedOrigins.includes(origin)
-            ) {
-                return callback(null, true);
+            if (!origin) {
+                return callback(null, false);
             }
 
-            return callback(
-                new Error("Origin not allowed.")
-            );
+            return callback(null, allowedOrigins.includes(origin));
         }
     })
 );
@@ -219,6 +215,15 @@ async function requireFirebaseUser(
             await firebaseAuth.verifyIdToken(
                 match[1]
             );
+
+        if (!allowedStagingUids.has(req.firebaseUser.uid)) {
+            return res.status(403).json({
+                success: false,
+                error: "This staging account is not authorized to use the API.",
+                code: "STAGING_ACCESS_DENIED"
+            });
+        }
+
         req.firebaseIdToken = match[1];
 
         return next();

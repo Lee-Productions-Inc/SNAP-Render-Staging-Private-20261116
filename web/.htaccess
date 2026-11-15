@@ -2,6 +2,11 @@ RewriteEngine On
 
 Options -Indexes
 
+AuthType Basic
+AuthName "SNAP staging"
+AuthUserFile /run/snap-auth/.htpasswd
+Require valid-user
+
 RewriteRule (^|/)\.(git|history|migration-[^/]*|settings-[^/]*-backup[^/]*|vscode)(/|$) - [F,NC,L]
 RewriteRule (^|/)server(/|$) - [F,NC,L]
 RewriteRule (^|/)\.env(?:\.[^/]*)?$ - [F,NC,L]
