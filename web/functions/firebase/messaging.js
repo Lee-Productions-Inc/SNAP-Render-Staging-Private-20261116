@@ -22,8 +22,8 @@ import {
 // FCM CONFIG
 // ============================================
 
-const VAPID_KEY =
-    "BG-ovifC-W4Y5yHkLL2yT02lSJKaf1l9dKq0u2dOU_bO49OhnPrxApwG5xaXAA1Wk5BhGZtzDvegMPbMIM_viBM";
+const PUSH_NOTIFICATIONS_ENABLED = false;
+const VAPID_KEY = "";
 
 
 // ============================================
@@ -226,6 +226,10 @@ async function saveFCMToken(
 // ============================================
 
 async function registerFCM() {
+
+    if (!PUSH_NOTIFICATIONS_ENABLED || !VAPID_KEY) {
+        return;
+    }
 
     if (!auth.currentUser) {
 

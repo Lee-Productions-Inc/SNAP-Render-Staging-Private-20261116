@@ -70,8 +70,14 @@ const MODEL =
     "openai/gpt-oss-120b";
 
 const FIREBASE_PROJECT_ID =
-    process.env.FIREBASE_PROJECT_ID ||
-    "snap-c1519";
+    String(process.env.FIREBASE_PROJECT_ID || "").trim();
+
+if (FIREBASE_PROJECT_ID !== "snap-staging-57679") {
+    console.error(
+        "FIREBASE_PROJECT_ID must be explicitly set to the SNAP staging project."
+    );
+    process.exit(1);
+}
 
 const TASK_IMAGE_ATTACHMENTS_ENABLED =
     process.env.TASK_IMAGE_ATTACHMENTS_ENABLED === "true";
