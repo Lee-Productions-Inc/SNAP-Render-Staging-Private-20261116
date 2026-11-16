@@ -19,45 +19,40 @@ import {
 } from "firebase-admin/auth";
 
 const SERVER_DIRECTORY = dirname(fileURLToPath(import.meta.url));
-const PROJECT_DIRECTORY = resolve(SERVER_DIRECTORY, "..");
+const PUBLIC_WEB_ROOT = resolve(SERVER_DIRECTORY, "..", "web");
 const configuredEnvironmentFile =
-    process.env.SNAP_SERVER_ENV_FILE;
-const environmentFile = configuredEnvironmentFile
-    ? resolve(configuredEnvironmentFile)
-    : resolve(
-        process.env.APPDATA || homedir(),
-        ...(process.env.APPDATA
-            ? ["SNAP", "server.env"]
-            : [".config", "snap", "server.env"])
-    );
+    String(process.env.SNAP_SERVER_ENV_FILE || "").trim();
 
-const relativeEnvironmentFile = relative(
-    PROJECT_DIRECTORY,
-    environmentFile
-);
-const insideWebRoot =
-    relativeEnvironmentFile === "" ||
-    (
-        !isAbsolute(relativeEnvironmentFile) &&
-        relativeEnvironmentFile !== ".." &&
-        !relativeEnvironmentFile.startsWith(`..${sep}`)
+if (configuredEnvironmentFile) {
+    const environmentFile = resolve(configuredEnvironmentFile);
+    const relativeEnvironmentFile = relative(
+        PUBLIC_WEB_ROOT,
+        environmentFile
     );
+    const insideWebRoot =
+        relativeEnvironmentFile === "" ||
+        (
+            !isAbsolute(relativeEnvironmentFile) &&
+            relativeEnvironmentFile !== ".." &&
+            !relativeEnvironmentFile.startsWith(`..${sep}`)
+        );
 
-if (insideWebRoot) {
-    console.error(
-        "SNAP_SERVER_ENV_FILE must point outside the SNAP web root."
-    );
-    process.exit(1);
-}
+    if (insideWebRoot) {
+        console.error(
+            "SNAP_SERVER_ENV_FILE must point outside the SNAP web root."
+        );
+        process.exit(1);
+    }
 
-const environmentResult = dotenv.config({
-    path: environmentFile
-});
+    const environmentResult = dotenv.config({
+        path: environmentFile
+    });
 
-if (environmentResult.error && configuredEnvironmentFile) {
-    console.error(
-        "The external SNAP_SERVER_ENV_FILE could not be loaded."
-    );
+    if (environmentResult.error) {
+        console.error(
+            "The external SNAP_SERVER_ENV_FILE could not be loaded."
+        );
+    }
 }
 
 const app = express();
