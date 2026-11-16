@@ -3,7 +3,7 @@ RewriteEngine On
 Options -Indexes
 
 AuthType Basic
-AuthName "SNAP staging"
+AuthName "SNAP Defense Preview"
 AuthUserFile /run/snap-auth/.htpasswd
 Require valid-user
 

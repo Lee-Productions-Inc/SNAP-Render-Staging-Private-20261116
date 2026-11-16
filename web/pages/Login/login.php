@@ -152,7 +152,7 @@
                     Log In
                 </h2>
 
-                <form id="login-form">
+                <form id="login-form" autocomplete="off">
 
                     <!-- EMAIL -->
 
@@ -168,7 +168,8 @@
                         id="username"
                         name="username"
                         placeholder="Email"
-                        autocomplete="username"
+                        autocomplete="off"
+                        readonly
                         required
                     >
 
@@ -187,7 +188,8 @@
                         id="password"
                         name="password"
                         placeholder="Password"
-                        autocomplete="current-password"
+                        autocomplete="off"
+                        readonly
                         required
                     >
 
@@ -311,6 +313,28 @@
         </section>
 
     </main>
+
+
+    <script>
+        const loginCredentialFields = [
+            document.getElementById("username"),
+            document.getElementById("password")
+        ];
+
+        loginCredentialFields.forEach(field => {
+            field.value = "";
+            field.addEventListener("focus", () => {
+                field.readOnly = false;
+            });
+        });
+
+        window.addEventListener("pageshow", () => {
+            loginCredentialFields.forEach(field => {
+                field.value = "";
+                field.readOnly = true;
+            });
+        });
+    </script>
 
 
     <!-- GLOBAL PREFERENCES -->

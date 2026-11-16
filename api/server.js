@@ -67,17 +67,15 @@ const MODEL =
 const FIREBASE_PROJECT_ID =
     String(process.env.FIREBASE_PROJECT_ID || "").trim();
 
-if (FIREBASE_PROJECT_ID !== "snap-staging-57679") {
+if (FIREBASE_PROJECT_ID !== "snap-c1519") {
     console.error(
-        "FIREBASE_PROJECT_ID must be explicitly set to the SNAP staging project."
+        "FIREBASE_PROJECT_ID must be explicitly set to the SNAP defense project."
     );
     process.exit(1);
 }
 
-const TASK_IMAGE_ATTACHMENTS_ENABLED =
-    process.env.TASK_IMAGE_ATTACHMENTS_ENABLED === "true";
-const TASK_DOCUMENT_ATTACHMENTS_ENABLED =
-    process.env.TASK_DOCUMENT_ATTACHMENTS_ENABLED === "true";
+const TASK_IMAGE_ATTACHMENTS_ENABLED = false;
+const TASK_DOCUMENT_ATTACHMENTS_ENABLED = false;
 const CLOUDINARY_CLOUD_NAME =
     String(process.env.CLOUDINARY_CLOUD_NAME || "").trim();
 const TASK_IMAGE_DATABASE_PATH = resolve(

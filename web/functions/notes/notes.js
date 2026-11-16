@@ -42,23 +42,25 @@ import {
 const firebaseConfig = {
 
     apiKey:
-        "AIzaSyD2RIyb7mDFj-3JpBEJPyHgNLPV-LfoekU",
+        "AIzaSyDcoFVS7iOCqRjLrIye48aF1yC3rsPvzIo",
 
     authDomain:
-        "snap-staging-57679.firebaseapp.com",
+        "snap-c1519.firebaseapp.com",
 
     projectId:
-        "snap-staging-57679",
+        "snap-c1519",
 
     storageBucket:
-        "snap-staging-57679.firebasestorage.app",
+        "snap-c1519.firebasestorage.app",
 
     messagingSenderId:
-        "392503223123",
+        "521370478287",
 
     appId:
-        "1:392503223123:web:3b8c3beb4daf2ba62b77a6",
+        "1:521370478287:web:67dd6cc5365e3a531a79ba",
 
+    measurementId:
+        "G-LFX734CDTD"
 
 };
 

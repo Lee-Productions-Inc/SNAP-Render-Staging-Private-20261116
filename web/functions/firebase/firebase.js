@@ -5,12 +5,13 @@ import { getAuth } from "https://www.gstatic.com/firebasejs/12.3.0/firebase-auth
 import { getFirestore } from "https://www.gstatic.com/firebasejs/12.3.0/firebase-firestore.js";
 
 const firebaseConfig = {
-    apiKey: "AIzaSyD2RIyb7mDFj-3JpBEJPyHgNLPV-LfoekU",
-    authDomain: "snap-staging-57679.firebaseapp.com",
-    projectId: "snap-staging-57679",
-    storageBucket: "snap-staging-57679.firebasestorage.app",
-    messagingSenderId: "392503223123",
-    appId: "1:392503223123:web:3b8c3beb4daf2ba62b77a6",
+    apiKey: "AIzaSyDcoFVS7iOCqRjLrIye48aF1yC3rsPvzIo",
+    authDomain: "snap-c1519.firebaseapp.com",
+    projectId: "snap-c1519",
+    storageBucket: "snap-c1519.firebasestorage.app",
+    messagingSenderId: "521370478287",
+    appId: "1:521370478287:web:67dd6cc5365e3a531a79ba",
+    measurementId: "G-LFX734CDTD"
 };
 
 // Initialize Firebase
