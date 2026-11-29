@@ -251,7 +251,7 @@ function openDashboard() {
     }
 
     window.location.assign(
-        "../dashboard/dashboard.php"
+        "/pages/dashboard/dashboard.php"
     );
 }
 
